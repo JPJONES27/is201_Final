@@ -1,0 +1,82 @@
+/* Background color for the whole page */
+body {
+    background-color: #e8f4f8;
+    font-family: Georgia, serif;
+    color: #222222;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main page wrapper div */
+#wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header div at the top */
+#header {
+    background-color: #1a3a5c;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+#header h1 {
+    font-family: Arial, sans-serif;
+    font-size: 48px;
+    margin: 0;
+}
+
+#header p {
+    font-size: 18px;
+    color: #c8dff0;
+}
+
+/* Content sections div */
+.section {
+    background-color: white;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border-left: 5px solid #1a3a5c;
+}
+
+.section h2 {
+    font-family: Arial, sans-serif;
+    color: #1a3a5c;
+    border-bottom: 2px solid #e8f4f8;
+    padding-bottom: 8px;
+}
+
+/* Navigation div */
+#nav {
+    background-color: #1a3a5c;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+#nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+#nav a:hover {
+    color: #c8dff0;
+}
+
+/* Footer div */
+#footer {
+    text-align: center;
+    padding: 20px;
+    color: #666666;
+    font-size: 14px;
+    border-top: 1px solid #cccccc;
+    margin-top: 30px;
+}

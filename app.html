@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NFL Trivia Quiz</title>
+    <style>
+        /* Page background and font */
+        body {
+            background-color: #013369;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Main quiz card */
+        #quiz-container {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* NFL header */
+        #quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #quiz-header h1 {
+            color: #013369;
+            font-size: 36px;
+            margin: 0;
+        }
+
+        #quiz-header p {
+            color: #D50A0A;
+            font-size: 16px;
+            margin: 5px 0 0;
+            font-weight: bold;
+        }
+
+        /* Question number and progress */
+        #progress {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        /* Progress bar */
+        #progress-bar-container {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 25px;
+        }
+
+        #progress-bar {
+            background-color: #D50A0A;
+            height: 10px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Question text */
+        #question {
+            font-size: 22px;
+            font-weight: bold;
+            color: #013369;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Answer buttons */
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            background-color: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #222;
+        }
+
+        .answer-btn:hover {
+            background-color: #e8eef8;
+            border-color: #013369;
+            color: #013369;
+        }
+
+        /* Correct and wrong colors */
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724 !important;
+        }
+
+        .wrong {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24 !important;
+        }
+
+        /* Feedback message */
+        #feedback {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: 24px;
+            text-align: center;
+        }
+
+        /* Next button */
+        #next-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            background-color: #013369;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        #next-btn:hover {
+            background-color: #D50A0A;
+        }
+
+        /* Score screen */
+        #score-screen {
+            display: none;
+            text-align: center;
+        }
+
+        #score-screen h2 {
+            color: #013369;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        #score-screen p {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        #score-number {
+            font-size: 72px;
+            font-weight: bold;
+            color: #D50A0A;
+            margin: 10px 0;
+        }
+
+        #score-message {
+            font-size: 20px;
+            font-weight: bold;
+            color: #013369;
+            margin-bottom: 20px;
+        }
+
+        /* Restart button */
+        #restart-btn {
+            padding: 14px 40px;
+            background-color: #013369;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        #restart-btn:hover {
+            background-color: #D50A0A;
+        }
+
+        /* Back to site link */
+        #back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        #back-link:hover {
+            color: #013369;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="quiz-container">
+
+        <!-- HEADER -->
+        <div id="quiz-header">
+            <h1>🏈 NFL Trivia</h1>
+            <p>How well do you know the NFL?</p>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div id="quiz-section">
+            <div id="progress">Question 1 of 10</div>
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="question">Loading question...</div>
+            <div id="answers"></div>
+            <div id="feedback"></div>
+            <button id="next-btn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <!-- SCORE SCREEN (hidden until end) -->
+        <div id="score-screen">
+            <h2>Quiz Complete!</h2>
+            <div id="score-number">0/10</div>
+            <div id="score-message"></div>
+            <p>Thanks for playing NFL Trivia!</p>
+            <button id="restart-btn" onclick="restartQuiz()">Play Again</button>
+        </div>
+
+        <a href="scratch.html" id="back-link">← Back to JP's Site</a>
+
+    </div>
+
+    <script>
+        // All 10 NFL trivia questions
+        const questions = [
+            {
+                question: "Which team has won the most Super Bowls?",
+                answers: ["New England Patriots", "Pittsburgh Steelers", "San Francisco 49ers", "Dallas Cowboys"],
+                correct: 1
+            },
+            {
+                question: "Who holds the NFL record for most career touchdown passes?",
+                answers: ["Tom Brady", "Peyton Manning", "Brett Favre", "Drew Brees"],
+                correct: 0
+            },
+            {
+                question: "What city do the Bears play in?",
+                answers: ["Detroit", "Chicago", "Cleveland", "Cincinnati"],
+                correct: 1
+            },
+            {
+                question: "How many points is a touchdown worth?",
+                answers: ["3", "4", "6", "7"],
+                correct: 2
+            },
+            {
+                question: "Which team did NOT relocate to Las Vegas?",
+                answers: ["Raiders", "Chargers", "Rams", "All of the above relocated"],
+                correct: 1
+            },
+            {
+                question: "Who was the first overall pick in the 2023 NFL Draft?",
+                answers: ["CJ Stroud", "Bryce Young", "Anthony Richardson", "Will Anderson Jr."],
+                correct: 1
+            },
+            {
+                question: "What is the name of the NFL championship game?",
+                answers: ["The World Series", "The Super Bowl", "The Stanley Cup", "The Finals"],
+                correct: 1
+            },
+            {
+                question: "Which team plays their home games at Lambeau Field?",
+                answers: ["Chicago Bears", "Minnesota Vikings", "Green Bay Packers", "Detroit Lions"],
+                correct: 2
+            },
+            {
+                question: "How many players are on the field per team during a play?",
+                answers: ["10", "11", "12", "9"],
+                correct: 1
+            },
+            {
+                question: "Which QB won Super Bowl LVIII with the Kansas City Chiefs?",
+                answers: ["Aaron Rodgers", "Josh Allen", "Patrick Mahomes", "Lamar Jackson"],
+                correct: 2
+            }
+        ];
+
+        // Track current question and score
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        // Load the first question when page opens
+        loadQuestion();
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+
+            // Update progress text and bar
+            document.getElementById("progress").textContent =
+                "Question " + (currentQuestion + 1) + " of " + questions.length;
+            document.getElementById("progress-bar").style.width =
+                ((currentQuestion / questions.length) * 100) + "%";
+
+            // Set question text
+            document.getElementById("question").textContent = q.question;
+
+            // Clear old answers and feedback
+            document.getElementById("answers").innerHTML = "";
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("next-btn").style.display = "none";
+
+            // Create a button for each answer
+            q.answers.forEach(function(answer, index) {
+                const btn = document.createElement("button");
+                btn.textContent = answer;
+                btn.className = "answer-btn";
+                btn.onclick = function() { checkAnswer(index); };
+                document.getElementById("answers").appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            // Stop them clicking again
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll(".answer-btn");
+
+            // Disable all buttons
+            buttons.forEach(function(btn) {
+                btn.onclick = null;
+                btn.style.cursor = "default";
+            });
+
+            // Highlight correct and wrong
+            if (selected === q.correct) {
+                buttons[selected].classList.add("correct");
+                document.getElementById("feedback").textContent = "✅ Correct!";
+                document.getElementById("feedback").style.color = "#28a745";
+                score++;
+            } else {
+                buttons[selected].classList.add("wrong");
+                buttons[q.correct].classList.add("correct");
+                document.getElementById("feedback").textContent =
+                    "❌ Wrong! The correct answer was: " + q.answers[q.correct];
+                document.getElementById("feedback").style.color = "#dc3545";
+            }
+
+            // Show next button
+            document.getElementById("next-btn").style.display = "block";
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questions.length) {
+                showScore();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showScore() {
+            // Hide quiz, show score screen
+            document.getElementById("quiz-section").style.display = "none";
+            document.getElementById("score-screen").style.display = "block";
+
+            // Update progress bar to full
+            document.getElementById("progress-bar").style.width = "100%";
+
+            // Show score
+            document.getElementById("score-number").textContent = score + "/" + questions.length;
+
+            // Show different message based on score
+            let message = "";
+            if (score === 10) {
+                message = "🏆 Perfect score! You are an NFL genius!";
+            } else if (score >= 8) {
+                message = "🔥 Amazing! You really know your NFL!";
+            } else if (score >= 6) {
+                message = "👍 Solid effort! Pretty good NFL knowledge!";
+            } else if (score >= 4) {
+                message = "😅 Not bad, but there is room to improve!";
+            } else {
+                message = "📚 Time to watch more NFL games!";
+            }
+
+            document.getElementById("score-message").textContent = message;
+        }
+
+        function restartQuiz() {
+            // Reset everything
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById("quiz-section").style.display = "block";
+            document.getElementById("score-screen").style.display = "none";
+            loadQuestion();
+        }
+    </script>
+
+</body>
+</html>
